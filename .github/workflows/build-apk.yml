@@ -19,13 +19,15 @@ jobs:
       - name: Android litsenziyalarini qabul qilish
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
-      # Loyihada gradlew va debug.keystore yo'q, shuning uchun Gradle'ni o'zimiz o'rnatamiz
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.3.1
 
-      # build.gradle.kts shu fayl nomini kutadi
+      - name: Loyihani zipdan chiqarish
+        run: unzip -q -o ./*.zip -d project
+
       - name: Debug kalitini yaratish
+        working-directory: project
         run: |
           keytool -genkeypair -v -keystore debug.keystore \
             -storepass android -keypass android \
@@ -33,9 +35,10 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
 
       - name: APK yig'ish
+        working-directory: project
         run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: oqib-ber-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: project/app/build/outputs/apk/debug/*.apk
