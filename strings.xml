@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">O’qib ber</string>
+    <string name="default_user_name">Mehmon</string>
+    <string name="upload_file_label">Fayl yuklash</string>
+    <string name="upload_file_formats">Word, Excel, PowerPoint, PDF, TXT</string>
+    <string name="empty_files_message">Hali fayl yo’q</string>
+    <string name="empty_reader_message">Hali fayl tanlanmadi. Yuqoridan fayl yuklang.</string>
+    <string name="status_ready">Tayyor</string>
+    <string name="status_stopped">To’xtatildi</string>
+    <string name="status_finished">Tugadi</string>
+    <string name="status_reading_files">Fayllar o’qilmoqda…</string>
+    <string name="status_upload_first">Avval fayl yuklang</string>
+    <string name="status_rest_tip">Dam oling. Ko’zingizni uzoqqa qarating</string>
+    <string name="status_rest_done">Dam olish tugadi. Davom etishingiz mumkin</string>
+    <string name="action_play">O’qib ber</string>
+    <string name="action_stop">To’xtat</string>
+    <string name="action_prev">Orqaga</string>
+    <string name="action_next">Oldinga</string>
+    <string name="action_hide">Yashirish</string>
+    <string name="action_files">Fayllar</string>
+    <string name="action_settings">Sozlama</string>
+    <string name="timer_read_label">O’qish vaqti</string>
+    <string name="timer_rest_label">Dam olish</string>
+    <string name="camera_eye_check_hint">Ko’z tekshirgich: kamera ko’rinishi. Charchoqni aniqlash keyingi versiyada qo’shiladi.</string>
+    <string name="camera_turn_on">Kamerani yoqish</string>
+    <string name="camera_turn_off">Kamerani o’chirish</string>
+    <string name="camera_permission_denied">Kameraga ruxsat berilmadi yoki bu muhitda ishlamaydi.</string>
+    <string name="voice_missing_note">Bu til uchun ovoz qurilmangizda topilmadi. Boshqa tilni tanlang.</string>
+    <string name="scene_label">Manzara</string>
+    <string name="scene_mountains">Tog’lar</string>
+    <string name="scene_forest">O’rmon</string>
+    <string name="scene_lake">Ko’l</string>
+</resources>

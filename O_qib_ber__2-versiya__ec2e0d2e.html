@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O’qib ber</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Manrope:wght@500;700&display=swap">
+<style>
+:root{--bg:#dfe9e1;--sf:rgba(246,250,246,.9);--ink:#16291f;--mute:#4f6659;--line:#bccfc2;--acc:#3f7d4e;--ai:#fff;--warn:#a9501c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1912;--sf:rgba(20,36,28,.9);--ink:#e4efe7;--mute:#9bb4a4;--line:#2c4637;--acc:#6fcf85;--ai:#0b2012;--warn:#f0a068;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1912;--sf:rgba(20,36,28,.9);--ink:#e4efe7;--mute:#9bb4a4;--line:#2c4637;--acc:#6fcf85;--ai:#0b2012;--warn:#f0a068;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) center/cover fixed;color:var(--ink);font:500 15px/1.5 Manrope,system-ui,sans-serif}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px)}
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:12px;align-items:stretch;max-width:1100px;margin:0 auto}
+.id input{font:700 16px Manrope,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px dashed var(--line);width:140px;padding:2px 0}
+#lvl{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.bar{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar b{display:block;height:100%;width:0;background:var(--acc)}
+.up{display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;text-align:center}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tm{text-align:center;min-width:130px}
+#clock{font:700 30px/1.1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+#tmLbl{font-size:13px;color:var(--mute)}
+details{font-size:13px;text-align:left}
+details label{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+input[type=number]{width:60px;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:3px}
+.body{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:0 12px 170px;max-width:1100px;margin:0 auto;align-items:start}
+aside{width:230px}
+aside.closed{width:auto}aside.closed>*:not(#hide){display:none}
+#hide,button,select{font:700 14px Manrope,sans-serif;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+#files{list-style:none;margin:10px 0;padding:0}
+#files li{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px;overflow-wrap:anywhere}
+#files li.on{background:var(--acc);color:var(--ai)}
+.small{font-size:13px;color:var(--mute)}
+.cam{max-width:320px;margin:0 auto 12px;text-align:center}
+video{width:100%;border-radius:8px;background:#000;display:none;transform:scaleX(-1)}
+#reader{font:400 19px/1.75 Literata,Georgia,serif;max-width:62ch;min-height:200px}
+#reader span{opacity:.5;cursor:pointer}
+#reader span.cur{opacity:1;font-weight:600;background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:4px}
+.empty{font:500 15px Manrope,sans-serif;color:var(--mute)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .card{max-width:640px;margin:0 auto}
+#status{text-align:center;font-weight:700;margin-bottom:6px}#status.rest{color:var(--warn)}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+button.main{background:var(--acc);color:var(--ai);border-color:var(--acc);padding:10px 24px}
+@media (max-width:700px){.top{grid-template-columns:1fr 1fr}.up{grid-column:1/3;order:3;padding:12px}.body{grid-template-columns:1fr}aside{width:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="card id"><input id="name" value="Mehmon" aria-label="Hisob nomi" maxlength="24"><span id="lvl">Daraja 1</span><i class="bar"><b id="lvlBar"></b></i></div>
+<label class="card up">Fayl yuklash (Word, Excel, PowerPoint, PDF, TXT)<input type="file" id="file" multiple accept=".pdf,.docx,.xlsx,.xls,.pptx,.txt,.md"></label>
+<div class="card tm"><div id="clock">25:00</div><div id="tmLbl">O’qish vaqti</div>
+<details><summary>Sozlama</summary>
+<label>O’qish (daq.)<input type="number" id="readMin" min="1" max="120" value="25"></label>
+<label>Dam (daq.)<input type="number" id="restMin" min="1" max="60" value="5"></label>
+<label>Maqsad (daq.)<input type="number" id="goalMin" min="5" max="600" value="30"></label></details></div>
+</header>
+
+<div class="body">
+<aside id="side" class="card">
+<button id="hide" aria-expanded="true">Yashirish</button>
+<ul id="files"><li class="small">Hali fayl yo’q</li></ul>
+<div><b id="goalTxt">Bugun: 0 / 30 daqiqa</b> <span class="small" id="streak"></span><i class="bar"><b id="goalBar"></b></i></div>
+<p class="small" style="margin:12px 0 4px">Manzara</p>
+<select id="scene" aria-label="Manzara"><option value="0">Tog’lar</option><option value="1">O’rmon</option><option value="2">Ko’l</option></select>
+</aside>
+<main>
+<div class="card cam"><video id="cam" muted playsinline></video><p class="small" id="camMsg" style="margin:0 0 8px">Ko’z tekshirgich: kamera ko’rinishi. Charchoqni aniqlash keyingi versiyada qo’shiladi.</p><button id="camBtn">Kamerani yoqish</button></div>
+<div class="card"><div id="reader"><p class="empty">Hali fayl tanlanmadi. Yuqoridan fayl yuklang.</p></div></div>
+</main>
+</div>
+
+<div class="dock"><div class="card">
+<div id="status">Tayyor</div>
+<div class="ctl">
+<button id="prev">Orqaga</button><button id="play" class="main">O’qib ber</button><button id="next">Oldinga</button>
+<select id="lang" aria-label="Til"><option value="uz">O’zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select>
+<select id="voice" aria-label="Ovoz"></select>
+<select id="rate" aria-label="Tezlik"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+</div>
+<p class="small" id="voiceNote" style="margin:6px 0 0;text-align:center"></p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>new Date().toISOString().slice(0,10);
+const synth=window.speechSynthesis;
+let S=[],idx=0,playing=false,mode="read",sessionSec=0,restLeft=0,days=store.get("rd:days",{}),goal=store.get("rd:goal",30),F=[];
+const fmt=s=>Math.floor(Math.max(0,s)/60)+":"+String(Math.max(0,s)%60).padStart(2,"0");
+
+/* Manzara: o’zim chizgan SVG rasmlar (mualliflik huquqi yo’q) */
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+function ridge(seed,base,amp,fill){const r=rnd(seed);let d="M0,700 L0,"+base;for(let x=0;x<=1200;x+=60)d+=" L"+x+","+(base-r()*amp);return"<path d='"+d+" L1200,700Z' fill='"+fill+"'/>"}
+function pines(seed,y,fill,n){const r=rnd(seed);let o="";for(let i=0;i<n;i++){const x=r()*1200,h=40+r()*50;o+="<path d='M"+x+","+(y-h)+" L"+(x-h/3)+","+y+" L"+(x+h/3)+","+y+"Z' fill='"+fill+"'/>"}return o}
+function scene(k,dark){
+  const P=[[["#f6c58b","#bcd7d9"],"#f9e7b3",["#8fb3a8","#5f8f7c","#3e6b57"]],[["#cfe3cf","#9cc7a4"],"#f4efc2",["#5f9a72","#3d7a55","#25563b"]],[["#f1b995","#8aa7c9"],"#fff0cf",["#7e97b8","#5d7a9c","#3f5877"]]];
+  const N=[[["#16243a","#2c4a5a"],"#e8ecf2",["#27475a","#1c3646","#122736"]],[["#0f2318","#1f4630"],"#e7efe0",["#1f4a33","#163a28","#0d2a1c"]],[["#1a2038","#3a4a73"],"#e9ecf5",["#2f3d66","#243055","#18223f"]]];
+  const [sk,sun,ly]=(dark?N:P)[k];
+  let s="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+sk[0]+"'/><stop offset='1' stop-color='"+sk[1]+"'/></linearGradient></defs><rect width='1200' height='700' fill='url(#g)'/><circle cx='"+(300+k*300)+"' cy='170' r='60' fill='"+sun+"'/>";
+  s+=ridge(11+k,430,230,ly[0])+ridge(23+k,500,190,ly[1])+ridge(37+k,580,140,ly[2]);
+  if(k===1)s+=pines(5,640,ly[2],60);
+  if(k===2)s+="<rect y='600' width='1200' height='100' fill='"+ly[1]+"' opacity='.8'/>"+pines(9,600,ly[2],14);
+  return s+"</svg>";
+}
+function paint(){const dk=matchMedia("(prefers-color-scheme:dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+  document.body.style.backgroundImage="url(\"data:image/svg+xml,"+encodeURIComponent(scene(+$("scene").value,dk))+"\")"}
+$("scene").value=store.get("rd:scene",0);$("scene").onchange=()=>{store.set("rd:scene",+$("scene").value);paint()};paint();
+
+/* Hisob va daraja */
+$("name").value=store.get("rd:name","Mehmon");$("name").onchange=e=>store.set("rd:name",e.target.value);
+function drawGoal(){
+  const sec=days[today()]||0,tot=Object.values(days).reduce((a,b)=>a+b,0)/60;
+  $("goalTxt").textContent="Bugun: "+Math.floor(sec/60)+" / "+goal+" daqiqa";
+  $("goalBar").style.width=Math.min(100,sec/(goal*60)*100)+"%";
+  let n=0,d=new Date();if(sec<goal*60)d.setDate(d.getDate()-1);
+  while((days[d.toISOString().slice(0,10)]||0)>=goal*60){n++;d.setDate(d.getDate()-1)}
+  $("streak").textContent=n?n+" kun ketma-ket":"";
+  const L=1+Math.floor(Math.sqrt(tot/5)),a=5*(L-1)**2,b=5*L**2;
+  $("lvl").textContent="Daraja "+L+" ("+Math.floor(tot)+" daq.)";$("lvlBar").style.width=((tot-a)/(b-a)*100)+"%";
+}
+$("goalMin").value=goal;$("goalMin").onchange=e=>{goal=Math.max(5,+e.target.value||30);store.set("rd:goal",goal);drawGoal()};
+
+/* Yon panel */
+$("hide").onclick=()=>{const c=$("side").classList.toggle("closed");$("hide").textContent=c?"Fayllar":"Yashirish";$("hide").setAttribute("aria-expanded",!c)};
+function drawFiles(cur){const u=$("files");u.innerHTML="";if(!F.length){u.innerHTML="<li class='small'>Hali fayl yo’q</li>";return}
+  F.forEach((f,i)=>{const li=document.createElement("li");li.textContent=f.name;if(i===cur)li.className="on";li.onclick=()=>openDoc(i);u.appendChild(li)})}
+function openDoc(i){stop("Tayyor");S=split(F[i].text);idx=0;mode="read";sessionSec=0;drawFiles(i);$("status").textContent=S.length+" ta gap topildi";render()}
+
+/* Kamera (ko’z tekshirgich uchun joy) */
+$("camBtn").onclick=async()=>{
+  const v=$("cam");
+  if(v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null;v.style.display="none";$("camBtn").textContent="Kamerani yoqish";return}
+  try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});await v.play();v.style.display="block";$("camBtn").textContent="Kamerani o’chirish"}
+  catch(e){$("camMsg").textContent="Kameraga ruxsat berilmadi yoki bu muhitda ishlamaydi."}
+};
+
+/* Ovozlar */
+function fillVoices(){const l=$("lang").value,vs=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));
+  $("voice").innerHTML=vs.map(v=>"<option value='"+v.name+"'>"+v.name+"</option>").join("");
+  $("voiceNote").textContent=vs.length?"":"Bu til uchun ovoz qurilmangizda topilmadi. Boshqa tilni tanlang."}
+synth.onvoiceschanged=fillVoices;$("lang").onchange=()=>{fillVoices();if(playing)speak()};fillVoices();
+
+/* Matn va o’qish */
+function split(t){const out=[];(t.replace(/\s+/g," ").match(/[^.!?…]+[.!?…]*\s*/g)||[]).forEach(s=>{s=s.trim();while(s.length>220){let k=s.lastIndexOf(" ",200);if(k<50)k=200;out.push(s.slice(0,k));s=s.slice(k).trim()}if(s)out.push(s)});return out}
+function render(){if(!S.length)return;const a=Math.max(0,idx-3),b=Math.min(S.length,idx+12);
+  $("reader").innerHTML=S.slice(a,b).map((s,i)=>"<span data-i='"+(a+i)+"' class='"+(a+i===idx?"cur":"")+"'>"+s.replace(/</g,"&lt;")+" </span>").join("")}
+$("reader").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){idx=+i;render();if(playing)speak()}};
+function speak(){synth.cancel();if(!playing||mode!=="read"||idx>=S.length)return;
+  const u=new SpeechSynthesisUtterance(S[idx]),v=synth.getVoices().find(x=>x.name===$("voice").value);
+  if(v)u.voice=v;u.lang=v?v.lang:{uz:"uz-UZ",ru:"ru-RU",en:"en-US"}[$("lang").value];u.rate=+$("rate").value;const my=idx;
+  u.onend=()=>{if(playing&&idx===my){idx++;if(idx>=S.length){stop("Tugadi");return}render();speak()}};synth.speak(u)}
+function stop(m){playing=false;synth.cancel();$("play").textContent="O’qib ber";$("status").textContent=m||"To’xtatildi";$("status").className=""}
+function start(){if(!S.length){$("status").textContent="Avval fayl yuklang";return}if(mode==="rest")return;playing=true;$("play").textContent="To’xtat";$("status").className="";render();speak()}
+$("play").onclick=()=>playing?stop():start();
+$("prev").onclick=()=>{idx=Math.max(0,idx-1);render();if(playing)speak()};
+$("next").onclick=()=>{idx=Math.min(S.length-1,idx+1);render();if(playing)speak()};
+$("rate").onchange=$("voice").onchange=()=>{if(playing)speak()};
+
+/* Taymer */
+setInterval(()=>{
+  if(mode==="read"){
+    if(playing){days[today()]=(days[today()]||0)+1;sessionSec++;if(sessionSec%10===0)store.set("rd:days",days);drawGoal()}
+    const left=+$("readMin").value*60-sessionSec;$("clock").textContent=fmt(left);$("tmLbl").textContent="O’qish vaqti";
+    if(playing&&left<=0){stop();mode="rest";restLeft=+$("restMin").value*60;store.set("rd:days",days)}
+  }else{
+    restLeft--;$("clock").textContent=fmt(restLeft);$("tmLbl").textContent="Dam olish";$("status").className="rest";
+    $("status").textContent="Dam oling. Ko’zingizni uzoqqa qarating";
+    if(restLeft<=0){mode="read";sessionSec=0;$("status").className="";$("status").textContent="Dam olish tugadi. Davom etishingiz mumkin"}
+  }
+},1000);
+
+/* Fayllarni o’qish */
+const dec=s=>s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,"\"").replace(/&apos;/g,"'").replace(/&amp;/g,"&");
+async function extract(f){
+  const n=f.name.toLowerCase(),buf=()=>f.arrayBuffer();let t="";
+  if(n.endsWith(".pdf")){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf=await pdfjsLib.getDocument({data:await buf()}).promise;
+    for(let p=1;p<=pdf.numPages;p++){t+=(await(await pdf.getPage(p)).getTextContent()).items.map(i=>i.str).join(" ")+" "}
+    if(t.trim().length<20)throw new Error("Bu PDF rasm ko’rinishida (OCR keyingi versiyada)")}
+  else if(n.endsWith(".docx"))t=(await mammoth.extractRawText({arrayBuffer:await buf()})).value;
+  else if(n.endsWith(".xlsx")||n.endsWith(".xls")){const wb=XLSX.read(await buf());
+    wb.SheetNames.forEach(sn=>{t+="Varaq "+sn+". ";XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1}).forEach(r=>{const c=r.filter(x=>x!==""&&x!=null).join(", ");if(c)t+=c+". "})})}
+  else if(n.endsWith(".pptx")){const z=await JSZip.loadAsync(await buf());
+    const names=Object.keys(z.files).filter(x=>/^ppt\/slides\/slide\d+\.xml$/.test(x)).sort((a,b)=>parseInt(a.match(/\d+/g).pop())-parseInt(b.match(/\d+/g).pop()));
+    for(let i=0;i<names.length;i++){const x=await z.files[names[i]].async("string");t+="Slayd "+(i+1)+". "+[...x.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m=>dec(m[1])).join(". ")+". "}}
+  else t=await f.text();
+  return t;
+}
+$("file").onchange=async e=>{
+  let last=-1;stop("Fayllar o’qilmoqda...");
+  for(const f of e.target.files){try{F.push({name:f.name,text:await extract(f)});last=F.length-1}catch(err){$("status").textContent=f.name+": "+(err.message||"ochib bo’lmadi")}}
+  if(last>=0)openDoc(last);e.target.value="";
+};
+drawGoal();drawFiles(-1);
+</script>
+</body>
+</html>
